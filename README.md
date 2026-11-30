@@ -55,25 +55,6 @@ I uniquely designed and fully optimized Dialogos to run directly on mobile devic
 * **Fidelity Relief CLI:** The interface uses an ultra-lightweight, ANSI-colored terminal chessboard that renders perfectly on mobile screens, avoiding the heavy memory overhead of standard graphical interfaces (GUIs).
 * 
 
-
-
----
-
-## 🚀 C++ Version: Edmond Dantes
-
-This version is engineered to achieve high computational speeds (Knps) at the hardware level, incorporating core search structures alongside a **specialized Mat Solver function**.
-
-### 🛠️ Architecture & Features:
-
-- **Iterative Deepening Search:** A strategic search loop that progressively increases search depth to maintain precise control over thinking time.
-- **Evaluation Function with Original Chess Knowledge:** The positional evaluation is built entirely on authentic chess understanding.
-- **Move Ordering:** Advanced move sorting to prioritize and search the most promising tactical lines first within the Alpha-Beta algorithm.
-- **Alpha-Beta Search & Transposition Table (TT):** A classic Alpha-Beta search backed by a transposition table (2²⁰ entries) to cache and reuse previously analyzed positions.
-- **MDT Algorithm (Mate Distance TT Correction):** A custom mechanism that dynamically adjusts mate scores based on the current depth (`ply`), ensuring the engine always selects the shortest path to checkmate.
-- **Tactical Quiescence Search:** A specialized search executed at the end of the main loop to stabilize tactical lines by exhaustively analyzing violent piece captures.
-- **Specialized Mat Solver Mode:** A dedicated search mode tuned exclusively for solving complex chess puzzles and forcing checkmates within the required number of moves.
-
-
 ### 📱 Running on Android
 
 - **Tested Environment:** The C++ version has been tested and runs smoothly on Android smartphones and tablets using the **Cxxdroid** app (available on the Google Play Store).
