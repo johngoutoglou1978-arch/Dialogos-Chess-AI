@@ -75,39 +75,6 @@ This version is engineered to achieve high computational speeds (Knps) at the ha
 - **Tactical Quiescence Search:** A specialized search executed at the end of the main loop to stabilize tactical lines by exhaustively analyzing violent piece captures.
 - **Specialized Mat Solver Mode:** A dedicated search mode tuned exclusively for solving complex chess puzzles and forcing checkmates within the required number of moves.
 
-### 📦 Prerequisites & Compilation (How to run it on every platform)
-
-This project is **header-only**. The required **`chess.hpp`** library is already included in the main repository folder, so you do not need to download any external dependencies.
-
-#### 📱 1. For Android (via Termux):
-Open Termux, navigate to the project directory, and execute:
-```bash
-g++ -O3 -std=c++17 "Edmond dantes modexristo.cxx" -o edmond_dantes
-./edmond_dantes
-```
-*(If you are using mobile IDE apps like CxxDroid, simply open the file inside the app and press the Run button).*
-
-#### 💻 2. For Windows:
-If you are using the Command Prompt or PowerShell with `g++` installed (via MinGW):
-```cmd
-g++ -O3 -std=c++17 "Edmond dantes modexristo.cxx" -o edmond_dantes.exe
-edmond_dantes.exe
-```
-*(Alternatively, you can open the project folder in IDEs like Visual Studio or CLion and build it directly through their compiler tools).*
-
-#### 🐧 3. For Linux:
-Open your terminal in the project directory and run:
-```bash
-g++ -O3 -std=c++17 "Edmond dantes modexristo.cxx" -o edmond_dantes
-./edmond_dantes
-```
-
-#### 🍏 4. For macOS (Mac):
-Open your terminal, ensure you have the Command Line Tools installed (`xcode-select --install`), and execute:
-```bash
-clang++ -O3 -std=c++17 "Edmond dantes modexristo.cxx" -o edmond_dantes
-./edmond_dantes
-```
 
 ---
 
