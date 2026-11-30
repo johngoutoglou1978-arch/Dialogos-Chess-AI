@@ -61,8 +61,6 @@ I uniquely designed and fully optimized Dialogos to run directly on mobile devic
 
 ## 🚀 C++ Version: Edmond Dantes
 
-**Edmond Dantes** is the direct successor of the *Dialogos* project, fully ported to **C++** (`Edmond dantes modexristo.cxx` and `mat solver.cxx`). 
-
 This version is engineered to achieve high computational speeds (Knps) at the hardware level, incorporating core search structures alongside a **specialized Mat Solver function**.
 
 ### 🛠️ Architecture & Features:
@@ -76,7 +74,15 @@ This version is engineered to achieve high computational speeds (Knps) at the ha
 - **Specialized Mat Solver Mode:** A dedicated search mode tuned exclusively for solving complex chess puzzles and forcing checkmates within the required number of moves.
 
 
----
+### 📱 Running on Android
+
+- **Tested Environment:** The C++ version has been tested and runs smoothly on Android smartphones and tablets using the **Cxxdroid** app (available on the Google Play Store).
+- **How to Run:** Place the C++ source file and the `chess.hpp` header in the same directory on your device, open the source file in **Cxxdroid**, and tap **Run**.
+- **Maximum Performance (Compilation Flags):** For the fastest search speed (Knps), open Cxxdroid's **Settings -> Compilation arguments** and set the flags to:
+  ```text
+  -Wall -std=c++23 -fexperimental-library -O3
+  ```
+  
 
 ## 📜 Credits & Licensing
 
