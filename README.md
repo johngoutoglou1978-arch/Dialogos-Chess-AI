@@ -29,13 +29,6 @@ This project is a **Conversational Coding** experiment. As a chess enthusiast wi
 
 ---
 
-## ⚙️ Technical Features & Mobile Optimization
-
-* **Smart Pruning:** Uses Alpha-Beta pruning, Killer Moves, SEE, and Transposition Tables for deep calculations without overheating or draining the battery.
-* **Lightweight Display (CLI):** Features a clean, colored character-based chessboard.
-
----
-
 ## 📜 Credits & Licensing
 
 * **Engines:** Strategic conception and algorithms developed through AI collaboration.
