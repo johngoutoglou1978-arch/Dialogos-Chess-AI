@@ -6,7 +6,7 @@ Two strategic chess engines (**Dialogos** in Python and **Edmond Dantes** in C++
 
 ## 📱 How to Play on Android (Step-by-Step Guide)
 
-You can play from your mobile by downloading the respective apps from the **Google Play Store**:
+You can play from your mobile and tablet  by downloading the respective apps from the **Google Play Store**:
 
 ### Option 1: C++ Version (`Edmond Dantes final version .cpp`)
 1. Download **Cxxdroid** from the **Google Play Store**.
