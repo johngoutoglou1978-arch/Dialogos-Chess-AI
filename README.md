@@ -11,20 +11,7 @@ As a passionate chess enthusiast with zero background in computer science or pro
 
 Dialogos stands as a proof of concept that deep domain knowledge combined with AI collaboration can produce elite software without traditional coding expertise.
 
-## 🛠️ Engine Architecture & Features
-Despite the inherent speed limitations of pure Python and running entirely without Transposition Tables (TT) to maximize execution stability, I designed Dialogos to compensate using advanced heuristics:
-
-* **Iterative Deepening Search:** Multi-threaded loop allowing manual interrupts and ensuring a safe fallback move under strict time limits.
-* **Highly Calibrated Evaluation:**
-  * **Dynamic King Tables:** Defensive positioning (castling priority) in the middlegame, transforming into aggressive king centralization in the endgame.
-  * **Rook Strategy:** Advanced bonuses for 7th-rank infiltration, open/semi-open file control, and positioning rooks behind passed pawns.
-  * **Tactical Elements:** Strict space control, minor piece development rules, and bishop pair bonuses.
-* **State-of-the-Art Move Ordering:** Fully optimized Alpha-Beta pruning using MVV-LVA, a 2-slot Killer Moves table per ply, and a History Heuristic weighted by depth.
-* **Static Exchange Evaluation (SEE):** A lightning-fast, look-ahead capture filter that prunes suicidal tactics before entering deep sub-trees.
-* **Ultra-Fast Quiescence Search:** Eliminates the horizon effect by stabilizing volatile capturing sequences.
-* **Endgame Detector:** Automatic behavior shift when heavy pieces clear out or passed pawns become prominent.
-* **Fidelity Relief CLI:** A beautifully rendered, ANSI-colored terminal chessboard interface.
-
+#
 ## 🚀 Getting Started
 
 ### Prerequisites
