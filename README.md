@@ -12,7 +12,7 @@ You can play from your mobile and tablet  by downloading the respective apps fro
 1. Download **Cxxdroid** from the **Google Play Store**.
 2. Download `Edmond Dantes final version .cpp` and `chess.hpp` into the same folder.
 3. Open `Edmond Dantes final version .cpp` in **Cxxdroid**.
-4. *(Optional)*: Add `-Wall -std=c++23 -fexperimental-library -O3` in **Settings -> Compilation arguments**.
+4. *(Optional) (the program runs faster and is therefore more powerful*: Add `-Wall -std=c++23 -fexperimental-library -O3` in **Settings -> Compilation arguments**.
 5. Tap **Run (▶)** to play.
 
 ### Option 2: Python Version (`dialogos original.py`)
