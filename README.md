@@ -25,7 +25,7 @@ You can play from your mobile and tablet  by downloading the respective apps fro
 
 ## 💡 The Story Behind the Engines (Conversational Coding)
 
-This project is a **Conversational Coding** experiment. As a chess enthusiast with no programming backgroun.I managed, with the cooperation of artificial intelligence, to create the programs I had in mind It was
+This project is a **Conversational Coding** experiment. As a chess enthusiast with no programming backgroun.I managed, with the cooperation of artificial intelligence, to create the programs I had in mind It
 
 ---
 
