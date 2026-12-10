@@ -1,6 +1,6 @@
 # ♟️ Dialogos & Edmond Dantes Chess Engines (Android)
 
-Two strategic chess engines (**Dialogos** in Python and **Edmond Dantes** in C++), designed and tested to run directly on Android smartphones and tablets.
+Two strategic chess engines (**Dialogos** in Python and **Monte Cristo** in C++), designed and tested to run directly on Android smartphones and tablets.
 
 ---
 
@@ -8,7 +8,7 @@ Two strategic chess engines (**Dialogos** in Python and **Edmond Dantes** in C++
 
 You can play from your mobile and tablet  by downloading the respective apps from the **Google Play Store**:
 
-### Option 1: C++ Version (`Edmond Dantes final version .cpp`)
+### Option 1: C++ Version (`Monte Cristo ai.cpp`)
 1. Download **Cxxdroid** from the **Google Play Store**.
 2. Download `Edmond Dantes final version .cpp` and `chess.hpp` into the same folder.
 3. Open `Edmond Dantes final version .cpp` in **Cxxdroid**.
