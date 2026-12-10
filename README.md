@@ -1,4 +1,4 @@
-# ♟️ Dialogos & Edmond Dantes Chess Engines (Android)
+# ♟️ Dialogos & Monte cristo (Android)
 
 Two strategic chess engines (**Dialogos** in Python and **Monte Cristo** in C++), designed and tested to run directly on Android smartphones and tablets.
 
