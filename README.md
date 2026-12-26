@@ -33,6 +33,11 @@
 3. Ανοίξτε το **Pydroid 3**, πηγαίνετε στο μενού **Pip** και εγκαταστήστε τη βιβλιοθήκη `python-chess`.
 4. Ανοίξτε το `dialogos original.py` και πατήστε **Play (▶)**.
 
+### Επιλογή 3: Εργαλεία Επίλυσης Ματ (Mat Solvers σε C++ & Python)
+Για τον εντοπισμό εξαναγκασμένων ματ σε σκακιστικά προβλήματα και θέσεις:
+* **Έκδοση C++ (`mat solver.cxx`):** Κατεβάστε στον ίδιο φάκελο τα `mat solver.cxx` και `chess.hpp`, ανοίξτε το `mat solver.cxx` στο **Cxxdroid** (με `-O3` στα Compilation arguments) και πατήστε **Run (▶)**.
+* **Έκδοση Python (`solver mat.py`):** Κατεβάστε το `solver mat.py`, ανοίξτε το στο **Pydroid 3** (αφού έχετε εγκαταστήσει το `python-chess` από το Pip) και πατήστε **Play (▶)**.
+
 ---
 
 ## 💡 Η Ιστορία Πίσω από τις Μηχανές (Conversational Coding)
@@ -49,6 +54,9 @@
 ### 📱 Quick Start on Android
 * **C++ NNUE Engine (Recommended):** Install **Cxxdroid**, place `Monte cristo NNUE 3.cxx`, `chess.hpp`, and `montecristo_net.bin` in the **same folder**, enable `-O3` optimization in compiler settings, and tap **Run (▶)**.
 * **Python Engine:** Install **Pydroid 3**, install `python-chess` via Pip, open `dialogos original.py`, and tap **Play (▶)**.
+
+* **Mat Solvers (C++ & Python):** Run `mat solver.cxx` (with `chess.hpp` in the same folder) via **Cxxdroid**, or `solver mat.py` (with `python-chess`) via **Pydroid 3** to solve forced checkmate positions.
+* 
 
 ### 💡 About This Project
 A two-year **Conversational Coding** experiment. With zero prior programming background, I directed AI assistants (Google Gemini & GPT) to design, tune, and train these engines from the ground up.
