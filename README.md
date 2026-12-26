@@ -38,6 +38,8 @@
 * **Έκδοση C++ (`mat solver.cxx`):** Κατεβάστε στον ίδιο φάκελο τα `mat solver.cxx` και `chess.hpp`, ανοίξτε το `mat solver.cxx` στο **Cxxdroid** (με `-O3` στα Compilation arguments) και πατήστε **Run (▶)**.
 * **Έκδοση Python (`solver mat.py`):** Κατεβάστε το `solver mat.py`, ανοίξτε το στο **Pydroid 3** (αφού έχετε εγκαταστήσει το `python-chess` από το Pip) και πατήστε **Play (▶)**.
 
+* *(Σημείωση για την Επιλογή 6 — Αγώνας Γενεών NNUE vs Classic HCE)*: Η επιλογή **6** στο μενού επιτρέπει τη σύγκριση διαφορετικών γενεών δικτύου μεταξύ τους (ή με `0` για την παλιά Classic HCE) και αναζητά τα αρχεία στον φάκελο `/storage/emulated/0/` με μορφή ονόματος `gen_X montecristo_net.bin` (π.χ. `gen_9 montecristo_net.bin`).
+* 
 ---
 
 ## 💡 Η Ιστορία Πίσω από τις Μηχανές (Conversational Coding)
@@ -54,6 +56,9 @@
 ### 📱 Quick Start on Android
 * **C++ NNUE Engine (Recommended):** Install **Cxxdroid**, place `Monte cristo NNUE 3.cxx`, `chess.hpp`, and `montecristo_net.bin` in the **same folder**, enable `-O3` optimization in compiler settings, and tap **Run (▶)**.
 * **Python Engine:** Install **Pydroid 3**, install `python-chess` via Pip, open `dialogos original.py`, and tap **Play (▶)**.
+
+* *(Note for Menu Option 6 — Generation Benchmark Match)*: Option **6** lets you pit different NNUE generations against each other (or enter `0` for Classic HCE) by loading files formatted as `/storage/emulated/0/gen_X montecristo_net.bin` (e.g., `gen_9 montecristo_net.bin`).
+* 
 
 * **Mat Solvers (C++ & Python):** Run `mat solver.cxx` (with `chess.hpp` in the same folder) via **Cxxdroid**, or `solver mat.py` (with `python-chess`) via **Pydroid 3** to solve forced checkmate positions.
 * 
