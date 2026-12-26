@@ -1,36 +1,60 @@
-# ♟️ Dialogos & Monte cristo (Android)
+# ♟ Dialogos & Monte Cristo (Android Chess Engines)
 
-Two strategic chess engines (**Dialogos** in Python and **Monte Cristo** in C++), designed and tested to run directly on Android smartphones and tablets.
+Δύο σκακιστικές μηχανές (**Dialogos** σε Python και **Monte Cristo** σε C++), σχεδιασμένες και δοκιμασμένες ώστε να τρέχουν απευθείας σε κινητά τηλέφωνα και ταμπλέτες Android.
 
----
-
-## 📱 How to Play on Android (Step-by-Step Guide)
-
-You can play from your mobile and tablet  by downloading the respective apps from the **Google Play Store**:
-
-### Option 1: C++ Version (`Monte Cristo ai.cpp`)
-1. Download **Cxxdroid** from the **Google Play Store**.
-2. Download `Monte cristo.cpp` and `chess.hpp` into the same folder.
-3. Open `Monte cristo.cpp` in **Cxxdroid**.
-4. *(Optional) (the program runs faster and is therefore more powerful*: Add `-Wall -std=c++23 -fexperimental-library -O3` in **Settings -> Compilation arguments**.
-5. Tap **Run (▶)** to play.
-
-### Option 2: Python Version (`dialogos original.py`)
-1. Download **Pydroid 3** from the **Google Play Store**.
-2. Download `dialogos original.py` to your phone.
-3. Open **Pydroid 3**, go to **Pip**, install `python-chess`.
-4. Open `dialogos original.py` and tap **Play (▶)**.
+*(English version follows below)*
 
 ---
 
-## 💡 The Story Behind the Engines (Conversational Coding)
+## 🧠 Αρχιτεκτονική NNUE & Εκπαίδευση (Self-Play)
 
-This project is a **Conversational Coding** experiment. As a chess enthusiast with no programming backgroun.I managed, with the cooperation of artificial intelligence, to create the programs I had in mind It
+Η κύρια έκδοση της μηχανής **Monte Cristo** (`Monte cristo NNUE 3.cxx`) χρησιμοποιεί το δικό της, πρωτότυπο νευρωνικό δίκτυο **NNUE** (`montecristo_net.bin`), το οποίο δεν προέρχεται από καμία άλλη μηχανή:
+* **Πρωτότυπη Βάση:** Το δίκτυο ξεκίνησε μαθαίνοντας από την αρχική, χειροποίητη αξιολόγηση (evaluation) της μηχανής.
+* **Εξέλιξη μέσω Self-Play:** Μέσα από διαδοχικές γενιές αυτο-εκπαίδευσης (self-play generations) με το εργαλείο `mc_trainer v2.cxx`, η μηχανή βελτίωσε αυτόνομα τη στρατηγική και τακτική της κρίση.
+* **Σύγχρονο Search:** Συνδυάζει PVS, Iterative Deepening, Transposition Table, Quiescence Search, Null Move Pruning και Late Move Reductions (LMR).
+
+---
+
+## 📱 Οδηγός Εκτέλεσης σε Android (Βήμα-Βήμα)
+
+### Επιλογή 1: Έκδοση C++ με NNUE (Monte Cristo) — *Ισχυρότερη (~2600 Elo)*
+1. Κατεβάστε την εφαρμογή **Cxxdroid** από το Google Play Store.
+2. Κατεβάστε στον **ίδιο φάκελο** στη συσκευή σας τα εξής 3 αρχεία από το αποθετήριο:
+   * `Monte cristo NNUE 3.cxx` (ο κώδικας της μηχανής)
+   * `chess.hpp` (η βιβλιοθήκη κανόνων)
+   * `montecristo_net.bin` (το αρχείο του νευρωνικού δικτύου NNUE)
+3. Ανοίξτε το `Monte cristo NNUE 3.cxx` μέσα στο **Cxxdroid**.
+4. *(Προαιρετικό, για μέγιστη ταχύτητα και ισχύ)*: Πηγαίνετε στα **Settings -> Compilation arguments** και προσθέστε: `-Wall -std=c++23 -O3`.
+5. Πατήστε **Run (▶)** για να παίξετε.
+
+### Επιλογή 2: Έκδοση Python (Dialogos)
+1. Κατεβάστε την εφαρμογή **Pydroid 3** από το Google Play Store.
+2. Κατεβάστε το αρχείο `dialogos original.py` στη συσκευή σας.
+3. Ανοίξτε το **Pydroid 3**, πηγαίνετε στο μενού **Pip** και εγκαταστήστε τη βιβλιοθήκη `python-chess`.
+4. Ανοίξτε το `dialogos original.py` και πατήστε **Play (▶)**.
+
+---
+
+## 💡 Η Ιστορία Πίσω από τις Μηχανές (Conversational Coding)
+
+Αυτό το project αποτελεί ένα **πείραμα Conversational Coding** διάρκειας δύο ετών. Ως λάτρης του σκακιού χωρίς σπουδές ή γνώσεις προγραμματισμού, κατάφερα —μέσα από συνεχή καθοδήγηση, δοκιμές και συνεργασία με εργαλεία Τεχνητής Νοημοσύνης (Google Gemini & GPT)— να ενώσω τα κομμάτια του παζλ και να δημιουργήσω τις σκακιστικές μηχανές που ονειρευόμουν.
+
+---
+
+## 🌍 English Summary (README)
+
+### 🧠 Original NNUE & Self-Play Generations
+**Monte Cristo** (`Monte cristo NNUE 3.cxx`) features an original **NNUE** neural network (`montecristo_net.bin`), trained from scratch via self-play generations (`mc_trainer v2.cxx`) starting from the engine's original hand-crafted evaluation.
+
+### 📱 Quick Start on Android
+* **C++ NNUE Engine (Recommended):** Install **Cxxdroid**, place `Monte cristo NNUE 3.cxx`, `chess.hpp`, and `montecristo_net.bin` in the **same folder**, enable `-O3` optimization in compiler settings, and tap **Run (▶)**.
+* **Python Engine:** Install **Pydroid 3**, install `python-chess` via Pip, open `dialogos original.py`, and tap **Play (▶)**.
+
+### 💡 About This Project
+A two-year **Conversational Coding** experiment. With zero prior programming background, I directed AI assistants (Google Gemini & GPT) to design, tune, and train these engines from the ground up.
 
 ---
 
 ## 📜 Credits & Licensing
-
-* **Engines:** Strategic conception and algorithms developed through AI collaboration.
-* **Chess Rules Engine (C++):** Uses the open-source **chess-library** by **Disservin** (`chess.hpp`) under the MIT license.
-* 
+* **Concept, Architecture & Training Loop:** John Goutoglou (through AI collaboration with Gemini & GPT).
+* **Move Generation (C++):** Uses the open-source [chess-library](https://github.com "Disservin chess-library on GitHub") by Disservin (`chess.hpp`) under the MIT License.
