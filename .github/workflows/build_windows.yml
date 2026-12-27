@@ -1,0 +1,30 @@
+name: Build Windows UCI Engine
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Compile Monte Cristo NNUE 3 (Windows x64)
+      run: |
+        g++ -std=c++23 -O3 -static -pthread montecristo_uci.cpp -o MonteCristo_NNUE_3.exe
+
+    - name: Test UCI Engine on Windows
+      run: |
+        "uci`nisready`nposition startpos`ngo movetime 1000`nquit" | .\MonteCristo_NNUE_3.exe
+
+    - name: Upload Windows Release Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: MonteCristo_NNUE_3_Windows
+        path: |
+          MonteCristo_NNUE_3.exe
+          montecristo_net.bin
