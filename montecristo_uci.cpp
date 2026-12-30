@@ -12,7 +12,7 @@
 #include <atomic>
 #include <queue>
 #include <mutex>
-#include "/storage/emulated/0/chess.hpp"
+#include "chess.hpp"
 #include <random>
 
 // Νέο, ελαφρύ entry αποκλειστικά για την ταχύτητα του Gameplay
