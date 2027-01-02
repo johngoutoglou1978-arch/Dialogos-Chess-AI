@@ -10,21 +10,38 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Compile Monte Cristo NNUE 3 (Windows x64)
-      run: |
-        g++ -std=c++23 -O3 -static -pthread montecristo_uci.cpp -o MonteCristo_NNUE_3.exe
+      - name: Compile Monte Cristo NNUE 3 (Windows x64)
+        run: |
+          g++ -std=c++23 -O3 -static -pthread montecristo_uci.cpp -o MonteCristo_NNUE_3.exe
 
-    - name: Test UCI Engine on Windows
-      run: |
-        "uci`nisready`nposition startpos`ngo movetime 1000`nquit" | .\MonteCristo_NNUE_3.exe
+      - name: Test UCI Engine on Windows
+        run: |
+          "uci`nisready`nposition startpos`ngo movetime 1000`nquit" | .\MonteCristo_NNUE_3.exe
 
-    - name: Upload Windows Release Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: MonteCristo_NNUE_3_Windows
-        path: |
-          MonteCristo_NNUE_3.exe
-          montecristo_net.bin
+      - name: Stress Test 16 Games (Ponder ON & HCE Mode)
+        run: |
+          Invoke-WebRequest -Uri "https://github.com" -OutFile "cutechess.zip"
+          Expand-Archive -Path "cutechess.zip" -DestinationPath "cutechess_dir"
+          $cc = Get-ChildItem -Path "cutechess_dir" -Filter "cutechess-cli.exe" -Recurse | Select-Object -First 1
+          
+          mkdir test_hce
+          Copy-Item "MonteCristo_NNUE_3.exe" -Destination "test_hce\"
+          
+          Write-Host "=== START HCE TOURNAMENT (8 GAMES, PONDER ON) ==="
+          & $cc.FullName -engine cmd="test_hce\MonteCristo_NNUE_3.exe" name="MC3_HCE_1" -engine cmd="test_hce\MonteCristo_NNUE_3.exe" name="MC3_HCE_2" -each proto=uci tc=3+0.05 ponder=on -games 8 -concurrency 1 -recover -pgnout hce_games.pgn | Tee-Object -Variable out_hce
+          if ($out_hce -match "disconnect|forfeit|stall|illegal") { throw "ERROR IN HCE TEST: Disconnect or Time Forfeit detected!" }
+
+          Write-Host "=== START NNUE TOURNAMENT (8 GAMES, PONDER ON) ==="
+          & $cc.FullName -engine cmd="MonteCristo_NNUE_3.exe" name="MC3_NNUE_1" -engine cmd="MonteCristo_NNUE_3.exe" name="MC3_NNUE_2" -each proto=uci tc=3+0.05 ponder=on -games 8 -concurrency 1 -recover -pgnout nnue_games.pgn | Tee-Object -Variable out_nnue
+          if ($out_nnue -match "disconnect|forfeit|stall|illegal") { throw "ERROR IN NNUE TEST: Disconnect or Time Forfeit detected!" }
+
+      - name: Upload Windows Release Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonteCristo_NNUE_3_Windows
+          path: |
+            MonteCristo_NNUE_3.exe
+            montecristo_net.bin
